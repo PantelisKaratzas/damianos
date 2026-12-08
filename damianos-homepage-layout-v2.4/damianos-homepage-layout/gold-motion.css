@@ -1,0 +1,42 @@
+/* Homepage only. Preserve layout, links, forms and original portrait. */
+body {
+ --kdhl-gold-metal: linear-gradient(125deg,#f4d998 0%,#e2b95f 32%,#c9963b 68%,#e9c575 100%);
+ --kdhl-gold-shadow: 0 7px 20px rgba(0,0,0,.34),0 3px 12px rgba(217,170,75,.17),inset 0 1px 0 rgba(255,248,218,.52);
+}
+body .hero .kdhl-actions .kdhl-action,
+body .kdhl-coach-section .kdhl-action,
+body section :is(a.btn:not(.outline),button.btn:not(.outline),a.kdcs-btn,.dc-form button[type=submit]),
+body .kdhl-panel .dc-form button[type=submit] {
+ background:var(--kdhl-gold-metal)!important;
+ color:#1b1408!important;
+ border:1px solid #e6c47b!important;
+ border-radius:5px!important;
+ box-shadow:var(--kdhl-gold-shadow)!important;
+ text-shadow:0 1px 0 rgba(255,255,255,.16);
+ transition:transform .25s cubic-bezier(.2,.7,.3,1),box-shadow .25s ease,filter .25s ease!important;
+ -webkit-tap-highlight-color:transparent;
+}
+body section :is(a.btn.outline,button.btn.outline),body .kdhl-close {
+ border-color:#e1b965!important;
+ color:#f2d38c!important;
+ box-shadow:0 5px 16px rgba(0,0,0,.26),inset 0 0 12px rgba(219,172,76,.06)!important;
+ transition:transform .25s ease,box-shadow .25s ease,background-color .25s ease!important;
+}
+@media(hover:hover) and (pointer:fine){
+ body .hero .kdhl-actions .kdhl-action:hover,
+ body .kdhl-coach-section .kdhl-action:hover,
+ body section :is(a.btn:not(.outline),button.btn:not(.outline),a.kdcs-btn,.dc-form button[type=submit]):hover,
+ body .kdhl-panel .dc-form button[type=submit]:hover {
+  transform:translateY(-3px);filter:brightness(1.09);
+  box-shadow:0 10px 26px rgba(0,0,0,.37),0 4px 24px rgba(230,184,84,.30),inset 0 1px 0 rgba(255,250,224,.65)!important;
+ }
+ body section :is(a.btn.outline,button.btn.outline):hover,body .kdhl-close:hover{transform:translateY(-2px);background-color:rgba(219,172,76,.12)!important;box-shadow:0 6px 20px rgba(219,172,76,.16)!important}
+ body .kdcs .kdcs-card:hover{transform:translateY(-4px);border-color:#d7ad60;box-shadow:0 12px 32px rgba(0,0,0,.35),0 0 20px rgba(200,151,59,.09)}
+}
+body .hero .kdhl-actions .kdhl-action:active,body section :is(a.btn,button.btn,a.kdcs-btn):active,body .kdhl-panel .dc-form button[type=submit]:active{transform:translateY(1px) scale(.98);filter:brightness(.96)}
+body .hero .kdhl-actions .kdhl-action:focus-visible,body section :is(a.btn,button.btn,a.kdcs-btn,.dc-form button[type=submit]):focus-visible,body .kdhl-close:focus-visible{outline:2px solid #ffe6aa!important;outline-offset:4px}
+body .kdhl-panel .dc-form button:disabled,body section button.btn:disabled{opacity:.62;filter:none;transform:none;cursor:wait}
+body .kdcs .kdcs-card{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;box-shadow:0 7px 21px rgba(0,0,0,.20)}
+@media(prefers-reduced-motion:reduce){
+ body .hero .kdhl-actions .kdhl-action,body .kdhl-coach-section .kdhl-action,body section :is(a.btn,button.btn,a.kdcs-btn,.dc-form button[type=submit]),body .kdhl-panel .dc-form button[type=submit],body .kdhl-close,body .kdcs .kdcs-card{transition:none!important;animation:none!important;transform:none!important}
+}
