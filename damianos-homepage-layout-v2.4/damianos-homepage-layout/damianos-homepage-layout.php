@@ -99,3 +99,9 @@ add_action('wp_enqueue_scripts',function(){
  if(!is_front_page())return;
  wp_enqueue_style('kdhl-mobile',plugins_url('mobile.css',__FILE__),['kdhl-gold-motion'],'2.4.0');
 },1100);
+
+// Use the supplied original transparent wolf artwork for the site brand and Wolves Finest page.
+add_action('wp_enqueue_scripts',function(){
+ if(is_admin()) return;
+ wp_enqueue_script('kdhl-wolf-brand',plugins_url('wolf-brand.js',__FILE__),[], '2.4.1',true);
+},1200);
